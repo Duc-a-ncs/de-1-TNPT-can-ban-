@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ĐỀ KIỂM TRA CUỐI HỌC KÌ II - Môn TOÁN 12 (MÃ ĐỀ 01)</title>
+    
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            startup: {
+                pageReady: () => {
+                    return MathJax.startup.defaultPageReady().then(() => {
+                        console.log('MathJax initial rendering complete');
+                    });
+                }
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        :root {
+            --primary: #1a73e8;
+            --success: #1e8e3e;
+            --danger: #d93025;
+            --bg: #f8f9fa;
+            --text: #202124;
+            --border: #dadce0;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--bg);
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            margin: 0;
+            color: var(--primary);
+        }
+        .header p {
+            font-style: italic;
+            color: #5f6368;
+        }
+        .section-title {
+            font-size: 1.2em;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        .question {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed var(--border);
+        }
+        .question:last-child {
+            border-bottom: none;
+        }
+        .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .option-label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 5px;
+            transition: background 0.2s;
+        }
+        .option-label:hover {
+            background: #f1f3f4;
+        }
+        .option-label input {
+            margin-right: 10px;
+        }
+        
+        /* True/False table styling */
+        .tf-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        .tf-table th, .tf-table td {
+            border: 1px solid var(--border);
+            padding: 10px;
+            text-align: left;
+        }
+        .tf-table th {
+            background: #f1f3f4;
+            text-align: center;
+        }
+        .tf-table td:nth-child(2), .tf-table td:nth-child(3) {
+            text-align: center;
+            width: 80px;
+        }
+
+        /* Short answer input styling */
+        .short-answer-input {
+            padding: 8px 12px;
+            font-size: 16px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            width: 250px;
+            margin-left: 10px;
+        }
+
+        /* Buttons */
+        .btn-submit {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+            background: var(--primary);
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 40px;
+            transition: background 0.3s;
+        }
+        .btn-submit:hover {
+            background: #1557b0;
+        }
+        .btn-submit:disabled {
+            background: #9aa0a6;
+            cursor: not-allowed;
+        }
+
+        /* Results and Solutions */
+        #result-container {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            background: #e6f4ea;
+            border-radius: 8px;
+            border: 1px solid var(--success);
+        }
+        #result-container h2 {
+            color: var(--success);
+            margin: 0 0 10px 0;
+        }
+        .solution {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            background: #fff8e1;
+            border-left: 4px solid #fbbc04;
+            border-radius: 4px;
+            font-size: 0.95em;
+        }
+        .solution-title {
+            font-weight: bold;
+            color: #d93025;
+            margin-bottom: 5px;
+        }
+        .correct-ans { color: var(--success); font-weight: bold; }
+        .wrong-ans { color: var(--danger); font-weight: bold; }
+        
+        .img-container {
+            text-align: center;
+            margin: 15px 0;
+        }
+        .img-container img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>ĐỀ KIỂM TRA CUỐI HỌC KỲ II - Môn TOÁN 12</h1>
+        <h2>Năm học: 2024-2025</h2>
+        <p>Mã đề 01 - Thời gian làm bài: 90 phút, không kể thời gian phát đề</p>
+    </div>
+
+    <form id="quizForm">
+        
+        <div class="section-title">PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn. (3.0 điểm)</div>
+        <p>Thí sinh trả lời từ câu 1 đến câu 12. Mỗi câu hỏi thí sinh chỉ chọn một phương án.</p>
+
+        <div class="question" id="q1-container">
+            <div><b>Câu 1:</b> Tìm nguyên hàm của hàm số $y=3^{x}$.</div>
+            <div class="options" style="grid-template-columns: 1fr 1fr;">
+                <label class="option-label"><input type="radio" name="p1q1" value="A"> <b>A.</b> $\int 3^x dx = \ln 3 \cdot 3^x + C$.</label>
+                <label class="option-label"><input type="radio" name="p1q1" value="B"> <b>B.</b> $\int 3^x dx = \frac{3^x}{\ln 3} + C$.</label>
+                <label class="option-label"><input type="radio" name="p1q1" value="C"> <b>C.</b> $\int 3^x dx = 3^x + C$.</label>
+                <label class="option-label"><input type="radio" name="p1q1" value="D"> <b>D.</b> $\int 3^x dx = \frac{3^x}{x+1} + C$.</label>
+            </div>
+            <div class="solution" id="sol-p1q1">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Theo công thức nguyên hàm cơ bản: $\int a^x dx = \frac{a^x}{\ln a} + C$ (với $a > 0, a \neq 1$).<br>
+                Do đó $\int 3^x dx = \frac{3^x}{\ln 3} + C$.<br>
+                <b>Đáp án đúng: B</b>
+            </div>
+        </div>
+
+        <div class="question" id="q2-container">
+            <div><b>Câu 2:</b> Cho hàm số $y=f(x)$ xác định trên $\mathbb{R}\setminus\{2\}$ và có bảng biến thiên như hình bên, hãy chọn mệnh đề đúng.</div>
+            <div class="img-container">
+                <img src="2I.png" alt="Hình Câu 2 Phần I - Vui lòng đặt file 2I.png cùng thư mục">
+            </div>
+            <div class="options" style="grid-template-columns: 1fr;">
+                <label class="option-label"><input type="radio" name="p1q2" value="A"> <b>A.</b> $f(x)$ nghịch biến trên $\mathbb{R}$.</label>
+                <label class="option-label"><input type="radio" name="p1q2" value="B"> <b>B.</b> $f(x)$ nghịch biến trên từng khoảng $(-\infty;2)$ và $(2;+\infty)$.</label>
+                <label class="option-label"><input type="radio" name="p1q2" value="C"> <b>C.</b> $f(x)$ đồng biến trên $\mathbb{R}$.</label>
+                <label class="option-label"><input type="radio" name="p1q2" value="D"> <b>D.</b> $f(x)$ đồng biến trên từng khoảng $(-\infty;2)$ và $(2;+\infty)$.</label>
+            </div>
+            <div class="solution" id="sol-p1q2">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Từ bảng biến thiên, ta thấy $y' < 0$ trên các khoảng $(-\infty; 2)$ và $(2; +\infty)$.<br>
+                Do đó hàm số nghịch biến trên từng khoảng xác định $(-\infty; 2)$ và $(2; +\infty)$.<br>
+                <b>Đáp án đúng: B</b>
+            </div>
+        </div>
+
+        <div class="question" id="q3-container">
+            <div><b>Câu 3:</b> Nghiệm của phương trình $2^{x-1}=4$ là</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="p1q3" value="A"> <b>A.</b> $x=3$.</label>
+                <label class="option-label"><input type="radio" name="p1q3" value="B"> <b>B.</b> $x=0$.</label>
+                <label class="option-label"><input type="radio" name="p1q3" value="C"> <b>C.</b> $x=1$.</label>
+                <label class="option-label"><input type="radio" name="p1q3" value="D"> <b>D.</b> $x=2$.</label>
+            </div>
+            <div class="solution" id="sol-p1q3">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Ta có: $2^{x-1} = 4 \Leftrightarrow 2^{x-1} = 2^2 \Leftrightarrow x - 1 = 2 \Leftrightarrow x = 3$.<br>
+                <b>Đáp án đúng: A</b>
+            </div>
+        </div>
+
+        <div class="question" id="q4-container">
+            <div><b>Câu 4:</b> Bảng biến thiên sau đây là bảng biến thiên của hàm số nào?</div>
+            <div class="img-container">
+                <img src="4I.png" alt="Hình Câu 4 Phần I - Vui lòng đặt file 4I.png cùng thư mục">
+            </div>
+            <div class="options" style="grid-template-columns: 1fr 1fr;">
+                <label class="option-label"><input type="radio" name="p1q4" value="A"> <b>A.</b> $y = \frac{2x-1}{x+1}$.</label>
+                <label class="option-label"><input type="radio" name="p1q4" value="B"> <b>B.</b> $y = \frac{2x}{x+1}$.</label>
+                <label class="option-label"><input type="radio" name="p1q4" value="C"> <b>C.</b> $y = \frac{2x+1}{x+1}$.</label>
+                <label class="option-label"><input type="radio" name="p1q4" value="D"> <b>D.</b> $y = \frac{2x+3}{x+1}$.</label>
+            </div>
+            <div class="solution" id="sol-p1q4">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Dựa vào hình vẽ bảng biến thiên, ta thấy hàm số nghịch biến ($y' < 0$) trên từng khoảng xác định.<br>
+                Tiệm cận đứng là $x = -1$, tiệm cận ngang là $y = 2$.<br>
+                Kiểm tra đạo hàm của các hàm số:<br>
+                - A: $y' = \frac{2(1) - (-1)(1)}{(x+1)^2} = \frac{3}{(x+1)^2} > 0$ (Đồng biến).<br>
+                - B: $y' = \frac{2}{(x+1)^2} > 0$ (Đồng biến).<br>
+                - C: $y' = \frac{1}{(x+1)^2} > 0$ (Đồng biến).<br>
+                - D: $y' = \frac{2(1) - 3(1)}{(x+1)^2} = \frac{-1}{(x+1)^2} < 0$ (Nghịch biến).<br>
+                Vậy chỉ có đáp án D thỏa mãn.<br>
+                <b>Đáp án đúng: D</b>
+            </div>
+        </div>
+
+        <div class="question" id="q5-container">
+            <div><b>Câu 5:</b> Rút gọn biểu thức $P = x^{\frac{1}{3}} \cdot \sqrt[6]{x}$ với $x > 0$.</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="p1q5" value="A"> <b>A.</b> $P=x^{\frac{1}{9}}$.</label>
+                <label class="option-label"><input type="radio" name="p1q5" value="B"> <b>B.</b> $P=\sqrt{x}$.</label>
+                <label class="option-label"><input type="radio" name="p1q5" value="C"> <b>C.</b> $P=x^{\frac{1}{3}}$.</label>
+                <label class="option-label"><input type="radio" name="p1q5" value="D"> <b>D.</b> $P=x^2$.</label>
+            </div>
+            <div class="solution" id="sol-p1q5">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Ta có: $P = x^{\frac{1}{3}} \cdot x^{\frac{1}{6}} = x^{\frac{1}{3} + \frac{1}{6}} = x^{\frac{2}{6} + \frac{1}{6}} = x^{\frac{3}{6}} = x^{\frac{1}{2}} = \sqrt{x}$.<br>
+                <b>Đáp án đúng: B</b>
+            </div>
+        </div>
+
+        <div class="question" id="q6-container">
+            <div><b>Câu 6:</b> Trong không gian tọa độ Oxyz, mặt cầu $(S): (x-1)^2+(y+2)^2+(z-3)^2 = 16$ có tâm và bán kính lần lượt là</div>
+            <div class="options" style="grid-template-columns: 1fr 1fr;">
+                <label class="option-label"><input type="radio" name="p1q6" value="A"> <b>A.</b> $I(-1;2;-3)$, $R=4$.</label>
+                <label class="option-label"><input type="radio" name="p1q6" value="B"> <b>B.</b> $I(-1;2;-3)$, $R=16$.</label>
+                <label class="option-label"><input type="radio" name="p1q6" value="C"> <b>C.</b> $I(1;-2;3)$, $R=4$.</label>
+                <label class="option-label"><input type="radio" name="p1q6" value="D"> <b>D.</b> $I(1;-2;3)$, $R=16$.</label>
+            </div>
+            <div class="solution" id="sol-p1q6">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Phương trình mặt cầu có dạng $(x-a)^2 + (y-b)^2 + (z-c)^2 = R^2$.<br>
+                Từ phương trình $(S)$, ta có: tâm $I(1; -2; 3)$ và bán kính $R = \sqrt{16} = 4$.<br>
+                <b>Đáp án đúng: C</b>
+            </div>
+        </div>
+
+        <div class="question" id="q7-container">
+            <div><b>Câu 7:</b> Trong các dãy số sau, dãy số nào không phải cấp số cộng?</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="p1q7" value="A"> <b>A.</b> $1; 1; 1; 1; 1$.</label>
+                <label class="option-label"><input type="radio" name="p1q7" value="B"> <b>B.</b> $\frac{1}{2}; \frac{3}{2}; \frac{5}{2}; \frac{7}{2}; \frac{9}{2}$.</label>
+                <label class="option-label"><input type="radio" name="p1q7" value="C"> <b>C.</b> $-8; -6; -4; -2; 0$.</label>
+                <label class="option-label"><input type="radio" name="p1q7" value="D"> <b>D.</b> $3; 1; -1; -2; -4$.</label>
+            </div>
+            <div class="solution" id="sol-p1q7">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Cấp số cộng là dãy số mà hiệu của 2 số hạng liên tiếp luôn là một hằng số $d$.<br>
+                - A: $1-1=0$, công sai $d=0$.<br>
+                - B: $\frac{3}{2} - \frac{1}{2} = 1$, công sai $d=1$.<br>
+                - C: $-6 - (-8) = 2$, công sai $d=2$.<br>
+                - D: $1 - 3 = -2$; $-1 - 1 = -2$; nhưng $-2 - (-1) = -1 \neq -2$. Do đó D không phải cấp số cộng.<br>
+                <b>Đáp án đúng: D</b>
+            </div>
+        </div>
+
+        <div class="question" id="q8-container">
+            <div><b>Câu 8:</b> Khẳng định nào sau đây là khẳng định sai?</div>
+            <div class="options" style="grid-template-columns: 1fr;">
+                <label class="option-label"><input type="radio" name="p1q8" value="A"> <b>A.</b> $\sin x = 0 \Leftrightarrow x = k\pi, (k \in \mathbb{Z})$.</label>
+                <label class="option-label"><input type="radio" name="p1q8" value="B"> <b>B.</b> $\cos x = 0 \Leftrightarrow x = \frac{\pi}{2} + k2\pi, (k \in \mathbb{Z})$.</label>
+                <label class="option-label"><input type="radio" name="p1q8" value="C"> <b>C.</b> $\cos x = 1 \Leftrightarrow x = k2\pi, (k \in \mathbb{Z})$.</label>
+                <label class="option-label"><input type="radio" name="p1q8" value="D"> <b>D.</b> $\cos x = -1 \Leftrightarrow x = \pi + k2\pi, (k \in \mathbb{Z})$.</label>
+            </div>
+            <div class="solution" id="sol-p1q8">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Nghiệm đúng của phương trình $\cos x = 0$ là $x = \frac{\pi}{2} + k\pi, (k \in \mathbb{Z})$.<br>
+                Khẳng định B ghi chu kỳ là $k2\pi$ nên bị sai.<br>
+                <b>Đáp án đúng: B</b>
+            </div>
+        </div>
+
+        <div class="question" id="p1q9-container">
+            <div><b>Câu 9:</b> Cho hình hộp chữ nhật $ABCD.A'B'C'D'$, góc giữa $AA'$ và mặt phẳng $(ABCD)$ là</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="p1q9" value="A"> <b>A.</b> $60^\circ$.</label>
+                <label class="option-label"><input type="radio" name="p1q9" value="B"> <b>B.</b> $45^\circ$.</label>
+                <label class="option-label"><input type="radio" name="p1q9" value="C"> <b>C.</b> $30^\circ$.</label>
+                <label class="option-label"><input type="radio" name="p1q9" value="D"> <b>D.</b> $90^\circ$.</label>
+            </div>
+            <div class="solution" id="sol-p1q9">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Trong hình hộp chữ nhật, các cạnh bên luôn vuông góc với mặt đáy.<br>
+                Do đó $AA' \perp (ABCD)$, suy ra góc giữa chúng bằng $90^\circ$.<br>
+                <b>Đáp án đúng: D</b>
+            </div>
+        </div>
+
+        <div class="question" id="p1q10-container">
+            <div><b>Câu 10:</b> Tính nguyên hàm $\int e^{3x} dx$ được kết quả là:</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="p1q10" value="A"> <b>A.</b> $3e^{2x} + C$.</label>
+                <label class="option-label"><input type="radio" name="p1q10" value="B"> <b>B.</b> $3xe^{3x-1} + C$.</label>
+                <label class="option-label"><input type="radio" name="p1q10" value="C"> <b>C.</b> $\frac{1}{3}e^{3x} + C$.</label>
+                <label class="option-label"><input type="radio" name="p1q10" value="D"> <b>D.</b> $e^{3x} + C$.</label>
+            </div>
+            <div class="solution" id="sol-p1q10">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Theo công thức nguyên hàm mở rộng: $\int e^{ax+b} dx = \frac{1}{a} e^{ax+b} + C$.<br>
+                Vậy $\int e^{3x} dx = \frac{1}{3}e^{3x} + C$.<br>
+                <b>Đáp án đúng: C</b>
+            </div>
+        </div>
+
+        <div class="question" id="p1q11-container">
+            <div><b>Câu 11:</b> Trong không gian Oxyz, cho đường thẳng $d: \frac{x-3}{2} = \frac{y-4}{-5} = \frac{z+1}{3}$. Vectơ nào dưới đây là một vectơ chỉ phương của $d$?</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="p1q11" value="A"> <b>A.</b> $\vec{a} = (2; -5; -3)$.</label>
+                <label class="option-label"><input type="radio" name="p1q11" value="B"> <b>B.</b> $\vec{a} = (2; -5; 3)$.</label>
+                <label class="option-label"><input type="radio" name="p1q11" value="C"> <b>C.</b> $\vec{a} = (-3; -4; 1)$.</label>
+                <label class="option-label"><input type="radio" name="p1q11" value="D"> <b>D.</b> $\vec{a} = (3; 4; -1)$.</label>
+            </div>
+            <div class="solution" id="sol-p1q11">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Phương trình chính tắc của đường thẳng có dạng $\frac{x-x_0}{a} = \frac{y-y_0}{b} = \frac{z-z_0}{c}$ với vectơ chỉ phương $\vec{u} = (a; b; c)$.<br>
+                Dựa vào phương trình, một vectơ chỉ phương của $d$ là $\vec{a} = (2; -5; 3)$.<br>
+                <b>Đáp án đúng: B</b>
+            </div>
+        </div>
+
+        <div class="question" id="p1q12-container">
+            <div><b>Câu 12:</b> Cho hàm số $y=f(x)$ xác định và liên tục trên khoảng $(-\infty; \frac{1}{2})$ và $(\frac{1}{2}; +\infty)$. Đồ thị hàm số $y=f(x)$ là đường cong trong hình vẽ bên. Tìm mệnh đề đúng trong các mệnh đề sau:</div>
+            <div class="img-container">
+                <img src="12I.png" alt="Hình Câu 12 Phần I - Vui lòng đặt file 12I.png cùng thư mục">
+            </div>
+            <div class="options" style="grid-template-columns: 1fr 1fr;">
+                <label class="option-label"><input type="radio" name="p1q12" value="A"> <b>A.</b> $\max_{[-2;1]} f(x) = 0$.</label>
+                <label class="option-label"><input type="radio" name="p1q12" value="B"> <b>B.</b> $\max_{[1;2]} f(x) = 2$.</label>
+                <label class="option-label"><input type="radio" name="p1q12" value="C"> <b>C.</b> $\max_{[-3;0]} f(x) = f(-3)$.</label>
+                <label class="option-label"><input type="radio" name="p1q12" value="D"> <b>D.</b> $\max_{[3;4]} f(x) = f(4)$.</label>
+            </div>
+            <div class="solution" id="sol-p1q12">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Dựa vào đồ thị hàm số ta nhận thấy:<br>
+                - Tiệm cận đứng $x = \frac{1}{2}$, Tiệm cận ngang $y = 1$.<br>
+                - Đồ thị đi qua các điểm nổi bật: $(-1; 0)$, $(0; -2)$ và $(2; 2)$. Từ đó suy ra hàm số nghịch biến trên từng khoảng xác định.<br>
+                Vì hàm số nghịch biến trên $(-\infty; \frac{1}{2})$ nên với khoảng $[-3; 0]$ nằm trọn trong nhánh trái, giá trị lớn nhất đạt được tại điểm bắt đầu khoảng. Tức là $\max_{[-3;0]} f(x) = f(-3)$.<br>
+                <b>Đáp án đúng: C</b>
+            </div>
+        </div>
+
+        <div class="section-title">PHẦN II. Câu trắc nghiệm đúng sai. (4.0 điểm)</div>
+        <p>Thí sinh trả lời từ câu 1 đến câu 4. Trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn đúng hoặc sai.</p>
+
+        <div class="question" id="p2q1-container">
+            <div><b>Câu 1:</b> Các mệnh đề sau đúng hay sai?</div>
+            <table class="tf-table">
+                <tr><th>Phát biểu</th><th>Đúng</th><th>Sai</th></tr>
+                <tr>
+                    <td><b>a)</b> Cho hàm số $y = \frac{3x-1}{3x+2}$. Đồ thị hàm số có tiệm cận ngang là $y = 3$.</td>
+                    <td><input type="radio" name="p2q1a" value="True"></td>
+                    <td><input type="radio" name="p2q1a" value="False"></td>
+                </tr>
+                <tr>
+                    <td><b>b)</b> Đường tiệm cận đứng của đồ thị hàm số $y = \frac{x^2+x-2}{x-2}$ là $x = 2$.</td>
+                    <td><input type="radio" name="p2q1b" value="True"></td>
+                    <td><input type="radio" name="p2q1b" value="False"></td>
+                </tr>
+                <tr>
+                    <td><b>c)</b> Đồ thị hàm số $y = \frac{x+2}{x-1}$, có đường tiệm cận ngang là $y = 1$.</td>
+                    <td><input type="radio" name="p2q1c" value="True"></td>
+                    <td><input type="radio" name="p2q1c" value="False"></td>
+                </tr>
+                <tr>
+                    <td><b>d)</b> Phương trình đường tiệm cận đứng của đồ thị hàm số $y = \frac{2x-3}{x+2}$ là $x = 3$.</td>
+                    <td><input type="radio" name="p2q1d" value="True"></td>
+                    <td><input type="radio" name="p2q1d" value="False"></td>
+                </tr>
+            </table>
+            <div class="solution" id="sol-p2q1">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                - <b>a) Sai:</b> Hàm số phân thức bậc 1 trên bậc 1: $y = \frac{ax+b}{cx+d}$ có TCN là $y = \frac{a}{c}$. Ở đây TCN phải là $y = \frac{3}{3} = 1$.<br>
+                - <b>b) Đúng:</b> Mẫu số $x-2=0 \Leftrightarrow x=2$. Tại $x=2$ tử số $2^2+2-2 = 4 \neq 0$. Nên $x=2$ đúng là tiệm cận đứng.<br>
+                - <b>c) Đúng:</b> Hàm $y = \frac{x+2}{x-1}$ có TCN là $y = \frac{1}{1} = 1$.<br>
+                - <b>d) Sai:</b> Tiệm cận đứng là nghiệm của mẫu $x+2=0 \Leftrightarrow x=-2$, chứ không phải $x=3$.
+            </div>
+        </div>
+
+        <div class="question" id="p2q2-container">
+            <div><b>Câu 2:</b> Một công ty kim cương thống kê có 60% người mua kim cương là nam, có 40% số người mua kim cương là nam trên 50 tuổi và 30% số người mua kim cương là nữ trên 50 tuổi.</div>
+            <table class="tf-table">
+                <tr><th>Phát biểu</th><th>Đúng</th><th>Sai</th></tr>
+                <tr>
+                    <td><b>a)</b> Biết một người mua kim cương là nữ, xác suất người đó trên 50 tuổi là $\frac{3}{4}$.</td>
+                    <td><input type="radio" name="p2q2a" value="True"></td>
+                    <td><input type="radio" name="p2q2a" value="False"></td>
+                </tr>
+                <tr>
+                    <td><b>b)</b> Biết một người mua kim cương là nam, xác suất người đó trên 50 tuổi là $\frac{1}{3}$.</td>
+                    <td><input type="radio" name="p2q2b" value="True"></td>
+                    <td><input type="radio" name="p2q2b" value="False"></td>
+                </tr>
+                <tr>
+                    <td><b>c)</b> Trong số những người mua kim cương tại công ty này thì tỉ lệ người trên 50 tuổi trong số những người nam cao hơn tỉ lệ người trên 50 tuổi trong số những người nữ là 2 lần.</td>
+                    <td><input type="radio" name="p2q2c" value="True"></td>
+                    <td><input type="radio" name="p2q2c" value="False"></td>
+                </tr>
+                <tr>
+                    <td><b>d)</b> Xác suất một người nữ mua kim cương của công ty trên là 0,4.</td>
+                    <td><input type="radio" name="p2q2d" value="True"></td>
+                    <td><input type="radio" name="p2q2d" value="False"></td>
+                </tr>
+            </table>
+            <div class="solution" id="sol-p2q2">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Tóm tắt đề bài: Khách Nam chiếm 60%, suy ra Khách Nữ chiếm 40%. Nam > 50t chiếm 40% (tổng số khách). Nữ > 50t chiếm 30% (tổng số khách).<br>
+                - <b>a) Đúng:</b> Xác suất Nữ > 50 tuổi khi biết là nữ: $P(>50 | N\text{ữ}) = \frac{30\%}{40\%} = \frac{3}{4}$.<br>
+                - <b>b) Sai:</b> Xác suất Nam > 50 tuổi khi biết là nam: $P(>50 | Nam) = \frac{40\%}{60\%} = \frac{2}{3} \neq \frac{1}{3}$.<br>
+                - <b>c) Sai:</b> Tỉ lệ trên 50t trong Nam là $2/3$, trong Nữ là $3/4$. Ta có $\frac{2/3}{3/4} = \frac{8}{9}$ lần, không phải cao hơn 2 lần.<br>
+                - <b>d) Đúng:</b> Vì Nam chiếm 60% tổng số nên Nữ chiếm phần còn lại là $1 - 0.6 = 0.4$.
+            </div>
+        </div>
+
+        <div class="question" id="p2q3-container">
+            <div><b>Câu 3:</b> Trong không gian Oxyz, cho hai điểm $A(4;0;1)$ và $B(-2;2;3)$.</div>
+            <table class="tf-table">
+                <tr><th>Phát biểu</th><th>Đúng</th><th>Sai</th></tr>
+                <tr>
+                    <td><b>a)</b> Nếu $I$ là trung điểm của đoạn thẳng $AB$ thì $I(1;1;2)$.</td>
+                    <td><input type="radio" name="p2q3a" value="True"></td>
+                    <td><input type="radio" name="p2q3a" value="False"></td>
+                </tr>
+                <tr>
+                    <td><b>b)</b> $\vec{AB} = (-6; 2; 2)$.</td>
+                    <td><input type="radio" name="p2q3b" value="True"></td>
+                    <td><input type="radio" name="p2q3b" value="False"></td>
+                </tr>
+                <tr>
+                    <td><b>c)</b> Mặt phẳng trung trực của đoạn thẳng $AB$ có phương trình là $x+y+2z-6=0$.</td>
+                    <td><input type="radio" name="p2q3c" value="True"></td>
+                    <td><input type="radio" name="p2q3c" value="False"></td>
+                </tr>
+                <tr>
+                    <td><b>d)</b> Mặt phẳng trung trực của đoạn thẳng $AB$ có phương trình là $3x-y-z=0$.</td>
+                    <td><input type="radio" name="p2q3d" value="True"></td>
+                    <td><input type="radio" name="p2q3d" value="False"></td>
+                </tr>
+            </table>
+            <div class="solution" id="sol-p2q3">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                - <b>a) Đúng:</b> Tọa độ trung điểm $I = \left(\frac{4+(-2)}{2}; \frac{0+2}{2}; \frac{1+3}{2}\right) = (1; 1; 2)$.<br>
+                - <b>b) Đúng:</b> $\vec{AB} = (-2-4; 2-0; 3-1) = (-6; 2; 2)$.<br>
+                - Mặt phẳng trung trực của $AB$ sẽ đi qua trung điểm $I(1; 1; 2)$ và nhận $\vec{AB} = (-6; 2; 2)$ (hay rút gọn thành $\vec{n} = (3; -1; -1)$) làm VTPT.<br>
+                Phương trình: $3(x - 1) - 1(y - 1) - 1(z - 2) = 0 \Leftrightarrow 3x - y - z = 0$.<br>
+                - <b>c) Sai:</b> Phương trình không khớp với kết quả tính toán.<br>
+                - <b>d) Đúng:</b> Phương trình khớp với kết quả vừa tìm được.
+            </div>
+        </div>
+
+        <div class="question" id="p2q4-container">
+            <div><b>Câu 4:</b> Một người nông dân có một mảnh đất hình vuông $ABCD$ cạnh bằng $8m$. Ông ta định chia mảnh đất thành ba phần, bởi các parabol đi qua các đỉnh của hình vuông như hình vẽ, biết rằng đỉnh của parabol cách cạnh hình vuông $2m$. Ông dự định trồng hoa trên phần diện tích giới hạn bởi các parabol và cạnh hình vuông, trồng cỏ trên phần diện tích còn lại. Chọn hệ trục $Oxy$ sao cho $A(-4;4), B(4;4), C(4;-4), D(-4;-4)$.</div>
+            <div class="img-container">
+                <img src="4II.png" alt="Hình Câu 4 Phần II - Vui lòng đặt file 4II.png cùng thư mục">
+            </div>
+            <table class="tf-table">
+                <tr><th>Phát biểu</th><th>Đúng</th><th>Sai</th></tr>
+                <tr>
+                    <td><b>a)</b> Tỉ số diện tích đất trồng hoa và trồng cỏ bằng $\frac{11}{37}$.</td>
+                    <td><input type="radio" name="p2q4a" value="True"></td>
+                    <td><input type="radio" name="p2q4a" value="False"></td>
+                </tr>
+                <tr>
+                    <td><b>b)</b> Phương trình của hai parabol là $y = \frac{x^2}{8} + 2$ và $y = -\frac{x^2}{8} - 2$.</td>
+                    <td><input type="radio" name="p2q4b" value="True"></td>
+                    <td><input type="radio" name="p2q4b" value="False"></td>
+                </tr>
+                <tr>
+                    <td><b>c)</b> Diện tích trồng hoa bằng $\frac{44}{3} m^2$.</td>
+                    <td><input type="radio" name="p2q4c" value="True"></td>
+                    <td><input type="radio" name="p2q4c" value="False"></td>
+                </tr>
+                <tr>
+                    <td><b>d)</b> Nếu chi phí mua cây giống hoa là $100.000$ đồng/$m^2$, cỏ là $70.000$ đồng/$m^2$ thì chi phí mua cây giống cho cả khu vườn là $4.900.000$ đồng.</td>
+                    <td><input type="radio" name="p2q4d" value="True"></td>
+                    <td><input type="radio" name="p2q4d" value="False"></td>
+                </tr>
+            </table>
+            <div class="solution" id="sol-p2q4">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                - <b>b) Đúng:</b> Do cạnh hình vuông là $8m$, giới hạn là $y=4$ và $y=-4$. Parabol trên có đỉnh cách $AB$ ($y=4$) một đoạn $2m$ nên đỉnh là $(0;2)$. Dạng $y = ax^2+2$. Đi qua $A(-4;4) \implies 4 = 16a+2 \implies a=1/8$. Vậy phương trình 2 Parabol là chuẩn xác.<br>
+                - Diện tích trồng hoa $S_H$ (hai mảng trên dưới) = $2 \times \int_{-4}^{4} (4 - (\frac{x^2}{8} + 2)) dx = 2 \times \int_{-4}^{4} (2 - \frac{x^2}{8}) dx = 2 \times \left[2x - \frac{x^3}{24}\right]_{-4}^{4} = 2 \times \left(16 - \frac{128}{24}\right) = \frac{64}{3} \text{ m}^2$.<br>
+                - Diện tích trồng cỏ $S_C = S_{HV} - S_H = 64 - \frac{64}{3} = \frac{128}{3} \text{ m}^2$.<br>
+                - <b>a) Sai:</b> Tỉ số $S_H / S_C = \frac{64/3}{128/3} = \frac{1}{2} \neq \frac{11}{37}$.<br>
+                - <b>c) Sai:</b> Diện tích trồng hoa tính được là $\frac{64}{3}$, không phải $\frac{44}{3}$.<br>
+                - <b>d) Sai:</b> Tổng chi phí = $\frac{64}{3} \times 100,000 + \frac{128}{3} \times 70,000 = \frac{6400000 + 8960000}{3} = 5.120.000$ đồng.
+            </div>
+        </div>
+
+        <div class="section-title">PHẦN III. Câu trắc nghiệm trả lời ngắn. (3.0 điểm)</div>
+        <p>Thí sinh trả lời từ câu 1 đến câu 6. Nhập đáp án vào ô trống.</p>
+
+        <div class="question" id="p3q1-container">
+            <div><b>Câu 1:</b> Biết rằng $y = F(x)$ là một nguyên hàm của hàm số $y = f(x)$. Đồ thị của hàm số $y = f(x)$ được biểu diễn trong hình bên dưới. Biết rằng diện tích các phần hình phẳng A và B lần lượt là $S_A = 5$, $S_B = 2$. Nếu $F(-2) = 1$ thì $F(1)$ bằng bao nhiêu?</div>
+            <div class="img-container">
+                <img src="1III.png" alt="Hình Câu 1 Phần III - Vui lòng đặt file 1III.png cùng thư mục">
+            </div>
+            KQ: <input type="text" class="short-answer-input" id="p3q1">
+            <div class="solution" id="sol-p3q1">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Quan sát đồ thị, phần A nằm phía trên trục hoành (từ $x = -2$ đến $x = 0$), phần B nằm dưới trục hoành (từ $x = 0$ đến $x = 1$).<br>
+                Ta có: $\int_{-2}^{0} f(x) dx = S_A = 5 \Rightarrow F(0) - F(-2) = 5 \Rightarrow F(0) = F(-2) + 5 = 1 + 5 = 6$.<br>
+                Và $\int_{0}^{1} f(x) dx = -S_B = -2 \Rightarrow F(1) - F(0) = -2 \Rightarrow F(1) = 6 - 2 = 4$.<br>
+                <b>Đáp án: 4</b>
+            </div>
+        </div>
+
+        <div class="question" id="p3q2-container">
+            <div><b>Câu 2:</b> Cho tứ diện $S.ABC$ có $SBC$ và $ABC$ nằm trong hai mặt phẳng vuông góc với nhau. Tam giác $SBC$ đều, tam giác $ABC$ vuông tại $A$. Gọi $H, I$ lần lượt là trung điểm của $BC$ và $AC$. Góc giữa hai mặt phẳng $(SHI)$ và $(SAC)$ là bao nhiêu độ?</div>
+            KQ: <input type="text" class="short-answer-input" id="p3q2">
+            <div class="solution" id="sol-p3q2">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Vì $\Delta SBC$ đều và $H$ là trung điểm $BC$ nên $SH \perp BC$.<br>
+                Do $(SBC) \perp (ABC)$ giao tuyến là $BC$, suy ra $SH \perp (ABC)$.<br>
+                Vì $\Delta ABC$ vuông tại $A$, $H, I$ là trung điểm của $BC, AC$ nên $HI$ là đường trung bình $\Rightarrow HI \parallel AB \Rightarrow HI \perp AC$.<br>
+                Ta có: $AC \perp HI$ và $AC \perp SH$ (do $SH \perp (ABC)$). Suy ra $AC \perp (SHI)$.<br>
+                Vì mặt phẳng $(SAC)$ chứa cạnh $AC$ vuông góc với $(SHI)$, suy ra $(SAC) \perp (SHI)$.<br>
+                Góc giữa hai mặt phẳng là $90^\circ$.<br>
+                <b>Đáp án: 90</b>
+            </div>
+        </div>
+
+        <div class="question" id="p3q3-container">
+            <div><b>Câu 3:</b> Trong không gian Oxyz, cho tam giác $ABC$ có tọa độ các đỉnh $A(1;0;0)$, $B(2;-1;2)$ và $C(3;4;-2)$. Điểm $D$ là chân đường phân giác kẻ từ $A$. Độ dài $OD$ bằng bao nhiêu?</div>
+            KQ: <input type="text" class="short-answer-input" id="p3q3" placeholder="VD: \sqrt{57}/3">
+            <div class="solution" id="sol-p3q3">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Tính độ dài các cạnh:<br>
+                $AB = \sqrt{(2-1)^2 + (-1-0)^2 + (2-0)^2} = \sqrt{1 + 1 + 4} = \sqrt{6}$.<br>
+                $AC = \sqrt{(3-1)^2 + (4-0)^2 + (-2-0)^2} = \sqrt{4 + 16 + 4} = \sqrt{24} = 2\sqrt{6}$.<br>
+                Vì $AD$ là phân giác trong góc $A$ của $\Delta ABC$, theo tính chất đường phân giác: $\frac{DC}{DB} = \frac{AC}{AB} = \frac{2\sqrt{6}}{\sqrt{6}} = 2$.<br>
+                Về vectơ ta có $\vec{DC} = -2\vec{DB}$. Sử dụng công thức chia đoạn thẳng:<br>
+                $x_D = \frac{x_C + 2x_B}{1+2} = \frac{3 + 2(2)}{3} = \frac{7}{3}$.<br>
+                $y_D = \frac{y_C + 2y_B}{3} = \frac{4 + 2(-1)}{3} = \frac{2}{3}$.<br>
+                $z_D = \frac{z_C + 2z_B}{3} = \frac{-2 + 2(2)}{3} = \frac{2}{3}$.<br>
+                Độ dài $OD = \sqrt{\left(\frac{7}{3}\right)^2 + \left(\frac{2}{3}\right)^2 + \left(\frac{2}{3}\right)^2} = \frac{\sqrt{49 + 4 + 4}}{3} = \frac{\sqrt{57}}{3}$.<br>
+                <b>Đáp án: \sqrt{57}/3</b>
+            </div>
+        </div>
+
+        <div class="question" id="p3q4-container">
+            <div><b>Câu 4:</b> Cầu thủ $X$ có tỷ lệ sút penalty không dẫn đến bàn thắng là $25\%$ và tỷ lệ sút penalty bị thủ môn cản phá là $20\%$. Cầu thủ $X$ sút penalty 1 lần. Tính xác suất để thủ môn cản được cú sút của cầu thủ $X$, biết rằng cầu thủ $X$ sút không dẫn đến bàn thắng.</div>
+            KQ: <input type="text" class="short-answer-input" id="p3q4" placeholder="Nhập số thập phân VD: 0.8">
+            <div class="solution" id="sol-p3q4">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Gọi biến cố $A$: "Sút không dẫn đến bàn thắng". $P(A) = 0.25$.<br>
+                Gọi biến cố $B$: "Thủ môn cản phá được". $P(B) = 0.20$.<br>
+                Việc thủ môn cản phá được luôn dẫn tới cú sút không có bàn thắng, do đó biến cố $B$ là tập con của $A \Rightarrow P(A \cap B) = P(B) = 0.20$.<br>
+                Xác suất cần tính (Xác suất có điều kiện): $P(B|A) = \frac{P(A \cap B)}{P(A)} = \frac{0.20}{0.25} = 0.8$.<br>
+                <b>Đáp án: 0.8</b>
+            </div>
+        </div>
+
+        <div class="question" id="p3q5-container">
+            <div><b>Câu 5:</b> Người ta muốn xây một cái bể hình hộp đứng có thể tích $V=18~m^3$, biết đáy bể là hình chữ nhật có chiều dài gấp 3 lần chiều rộng và bể không có nắp. Giả sử nguyên vật liệu để làm mặt đáy và các mặt xung quanh của bể là như nhau. Hỏi cần xây bể có chiều cao $h$ bằng bao nhiêu mét để nguyên vật liệu xây dựng là ít nhất?</div>
+            KQ: <input type="text" class="short-answer-input" id="p3q5">
+            <div class="solution" id="sol-p3q5">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Gọi chiều rộng đáy là $x \Rightarrow$ chiều dài là $3x$ $(x > 0)$.<br>
+                Thể tích bể $V = x \cdot 3x \cdot h = 3x^2 h = 18 \Rightarrow h = \frac{6}{x^2}$.<br>
+                Diện tích bề mặt xây dựng (bể không nắp) bằng diện tích đáy + diện tích xung quanh:<br>
+                $S_{tp} = S_{\text{đáy}} + S_{xq} = 3x^2 + 2(x + 3x)h = 3x^2 + 8xh$.<br>
+                Thay $h$: $S_{tp} = 3x^2 + 8x\left(\frac{6}{x^2}\right) = 3x^2 + \frac{48}{x} = 3x^2 + \frac{24}{x} + \frac{24}{x}$.<br>
+                Áp dụng BĐT AM-GM cho 3 số dương: $3x^2 + \frac{24}{x} + \frac{24}{x} \ge 3 \sqrt[3]{3x^2 \cdot \frac{24}{x} \cdot \frac{24}{x}} = 3\sqrt[3]{1728} = 36$.<br>
+                Dấu "=" xảy ra khi $3x^2 = \frac{24}{x} \Leftrightarrow x^3 = 8 \Rightarrow x = 2$.<br>
+                Suy ra chiều cao cần thiết là $h = \frac{6}{2^2} = 1.5$ (m).<br>
+                <b>Đáp án: 1.5</b>
+            </div>
+        </div>
+
+        <div class="question" id="p3q6-container">
+            <div><b>Câu 6:</b> Trong không gian với hệ tọa độ Oxyz, đơn vị trên mỗi trục là mét, một ngọn hải đăng được đặt ở vị trí $I(21;35;50)$. Biết ngọn hải đăng đó được thiết kế với đường kính phủ sáng là $8\text{ km}$. Phương trình mặt cầu để mô tả vùng phủ sáng của ngọn hải đăng là (Ghi phương trình đầy đủ, dạng $(x-a)^2+(y-b)^2+(z-c)^2=R^2$)</div>
+            KQ: <input type="text" class="short-answer-input" id="p3q6" placeholder="(x-a)^2+...">
+            <div class="solution" id="sol-p3q6">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Tâm mặt cầu là vị trí ngọn hải đăng $I(21; 35; 50)$.<br>
+                Đường kính bằng $8\text{ km}$ nên bán kính $R = 4\text{ km} = 4000\text{ m}$ (vì đơn vị trên trục là mét).<br>
+                Suy ra $R^2 = 4000^2 = 16000000$.<br>
+                Phương trình mặt cầu là: $(x-21)^2+(y-35)^2+(z-50)^2=16000000$.<br>
+                <b>Đáp án: (x-21)^2+(y-35)^2+(z-50)^2=16000000</b>
+            </div>
+        </div>
+
+        <button type="button" class="btn-submit" id="btn-submit" onclick="submitQuiz()">KẾT THÚC</button>
+    </form>
+
+    <div id="result-container">
+        <h2>Kết quả làm bài</h2>
+        <h3 id="total-score">Điểm của bạn: 0 / 10</h3>
+        <p><i>Kéo lên trên để xem đáp án và lời giải chi tiết cho từng câu.</i></p>
+    </div>
+</div>
+
+<script>
+    const correctAnswers = {
+        // Phần 1
+        p1: { q1: 'B', q2: 'B', q3: 'A', q4: 'D', q5: 'B', q6: 'C', q7: 'D', q8: 'B', q9: 'D', q10: 'C', q11: 'B', q12: 'C' },
+        // Phần 2
+        p2: {
+            q1: { a: 'False', b: 'True', c: 'True', d: 'False' },
+            q2: { a: 'True', b: 'False', c: 'False', d: 'True' },
+            q3: { a: 'True', b: 'True', c: 'False', d: 'True' },
+            q4: { a: 'False', b: 'True', c: 'False', d: 'False' }
+        },
+        // Phần 3
+        p3: {
+            q1: ['4'],
+            q2: ['90'],
+            q3: ['\\sqrt{57}/3', '\\frac{\\sqrt{57}}{3}', 'sqrt(57)/3'],
+            q4: ['0.8', '0,8', '4/5'],
+            q5: ['1.5', '1,5', '3/2'],
+            q6: ['(x-21)^2+(y-35)^2+(z-50)^2=16000000']
+        }
+    };
+
+    function submitQuiz() {
+        let totalScore = 0;
+        const form = document.getElementById('quizForm');
+
+        // Vô hiệu hóa form
+        const inputs = form.querySelectorAll('input');
+        inputs.forEach(input => input.disabled = true);
+        document.getElementById('btn-submit').disabled = true;
+
+        // Chấm Phần I (12 câu * 0.25đ)
+        for (let i = 1; i <= 12; i++) {
+            const selected = document.querySelector(`input[name="p1q${i}"]:checked`);
+            const correctAnswer = correctAnswers.p1[`q${i}`];
+            
+            // Highlight
+            const options = document.querySelectorAll(`input[name="p1q${i}"]`);
+            options.forEach(opt => {
+                if (opt.value === correctAnswer) {
+                    opt.parentElement.style.color = "var(--success)";
+                    opt.parentElement.style.fontWeight = "bold";
+                } else if (opt.checked && opt.value !== correctAnswer) {
+                    opt.parentElement.style.color = "var(--danger)";
+                }
+            });
+
+            if (selected && selected.value === correctAnswer) {
+                totalScore += 0.25;
+            }
+            // Hiển thị lời giải
+            document.getElementById(`sol-p1q${i}`).style.display = 'block';
+        }
+
+        // Chấm Phần II (4 câu * 1đ, chia tỉ lệ)
+        for (let i = 1; i <= 4; i++) {
+            let correctParts = 0;
+            const parts = ['a', 'b', 'c', 'd'];
+            parts.forEach(part => {
+                const selected = document.querySelector(`input[name="p2q${i}${part}"]:checked`);
+                const correctAnswer = correctAnswers.p2[`q${i}`][part];
+                
+                // Highlight row
+                const tr = document.querySelector(`input[name="p2q${i}${part}"]`).closest('tr');
+                if (selected) {
+                    if (selected.value === correctAnswer) {
+                        correctParts++;
+                        tr.style.backgroundColor = "#e6f4ea"; // Xanh nhẹ
+                    } else {
+                        tr.style.backgroundColor = "#fce8e6"; // Đỏ nhẹ
+                    }
+                } else {
+                    tr.style.backgroundColor = "#fce8e6"; // Không chọn coi như sai
+                }
+            });
+
+            // Tính điểm theo quy định
+            if (correctParts === 4) totalScore += 1.0;
+            else if (correctParts === 3) totalScore += 0.5;
+            else if (correctParts === 2) totalScore += 0.25;
+            else if (correctParts === 1) totalScore += 0.1;
+
+            // Hiển thị lời giải
+            document.getElementById(`sol-p2q${i}`).style.display = 'block';
+        }
+
+        // Chấm Phần III (6 câu * 0.5đ)
+        for (let i = 1; i <= 6; i++) {
+            const inputField = document.getElementById(`p3q${i}`);
+            const userAnswer = inputField.value.trim().replace(/\s/g, ''); // Xóa khoảng trắng
+            const correctArr = correctAnswers.p3[`q${i}`];
+
+            if (correctArr.includes(userAnswer)) {
+                totalScore += 0.5;
+                inputField.style.borderColor = "var(--success)";
+                inputField.style.backgroundColor = "#e6f4ea";
+            } else {
+                inputField.style.borderColor = "var(--danger)";
+                inputField.style.backgroundColor = "#fce8e6";
+            }
+
+            // Hiển thị lời giải
+            document.getElementById(`sol-p3q${i}`).style.display = 'block';
+        }
+
+        // Hiển thị kết quả
+        const resultContainer = document.getElementById('result-container');
+        resultContainer.style.display = 'block';
+        document.getElementById('total-score').innerText = `Điểm của bạn: ${totalScore.toFixed(2)} / 10`;
+
+        // Yêu cầu MathJax render lại các công thức trong phần lời giải vừa hiện
+        if (typeof MathJax !== 'undefined' && MathJax.typesetPromise) {
+            MathJax.typesetPromise().then(() => {
+                console.log('MathJax rendered solutions');
+            });
+        }
+    }
+</script>
+
+</body>
+</html>
